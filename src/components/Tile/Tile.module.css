@@ -20,7 +20,7 @@
   display: flex;
   align-items: flex-end;
   transition:
-    transform var(--ruk-transition-fast),
+    transform 0.3s,
     background-color var(--ruk-transition-fast),
     border-color var(--ruk-transition-fast),
     color var(--ruk-transition-fast);
@@ -29,6 +29,23 @@
 .tile:focus-visible {
   outline: none;
   box-shadow: 0 0 0 var(--ruk-focus-ring-width, 3px) var(--ruk-color-focus-ring);
+}
+
+/* Replicates hover.css's "Grow Rotate" effect (.hvr-grow-rotate): scale(1.1) rotate(4deg)
+   over 0.3s. Applies to both filled and empty tiles. */
+.tile:hover:not(:disabled) {
+  transform-origin: center;
+  transform: scale(1.1) rotate(4deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+[data-ruk-motion='reduce'] .tile:hover:not(:disabled) {
+  transform: none;
 }
 
 .content {
@@ -68,20 +85,6 @@
      arbitrary color's range, a stronger mix can push text-on-fill contrast below 4.5:1. */
   background: color-mix(in srgb, var(--tile-color, var(--ruk-color-primary)) 10%, white);
   box-shadow: var(--ruk-shadow-sm, 0 2px 6px rgba(15, 23, 42, 0.1));
-}
-
-.filled:hover {
-  transform: translateY(-2px);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .filled:hover {
-    transform: none;
-  }
-}
-
-[data-ruk-motion='reduce'] .filled:hover {
-  transform: none;
 }
 
 .filled .content {

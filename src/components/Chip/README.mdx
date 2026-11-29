@@ -1,0 +1,202 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as ChipStories from './Chip.stories';
+
+<Meta of={ChipStories} />
+
+# Chip
+
+<Primary />
+
+<Controls />
+
+## Overview
+
+Chips present a set of small, selectable options side by side, such as a category picker, a filter row, a tag list. Each Chip is a `<button>` under the hood, so it keeps normal keyboard and screen-reader button behavior for free. Unlike Button, a Chip is never meant to stand alone as a call to action. It only makes sense as one of a group of its own kind.
+
+---
+
+## When to Use
+
+Use a Chip when:
+
+* Presenting a set of mutually comparable, individually selectable options (a category, a filter, a tag).
+* The options benefit from a quick, always-visible choice rather than being hidden behind a dropdown.
+* A brand-palette color tint helps tell options apart at a glance.
+
+---
+
+## When Not to Use
+
+Do not use a Chip when another component better fits the interaction.
+
+Avoid Chip for:
+
+* A single, standalone action. Use **Button** instead.
+* A large, equally-weighted grid of items with their own content (not just a short label). Use **Tile** instead.
+* A long list of options where screen space matters more than always-visible choice. A native `<select>` fits better than a wall of chips.
+
+---
+
+## Best Practices
+
+### Do
+
+* Use `color` only from the fixed brand palette. Never override a chip's background with inline styles to reach an off-brand color.
+* Keep chip labels to one or two words. Chips are meant to be scanned quickly as a set.
+* Group chips that represent one choice, such as a category, visually apart from a separate group representing a different kind of choice.
+
+### Don't
+
+* Don't use a Chip for a single, isolated action. That reads as an oddly-shaped Button and loses the "one of a set" meaning.
+* Don't mix selectable chips and purely informational tags in the same row without a clear visual difference. A Chip implies you can pick it.
+
+---
+
+## Accessibility Standards
+
+### Keyboard
+
+* Chips receive keyboard focus using the Tab key, like any button.
+* Pressing **Enter** or **Space** activates the chip (native button behavior).
+
+### Screen Readers
+
+* `aria-pressed` reflects `selected`, so assistive tech announces the current pick.
+* If a chip's visible label doesn't fully describe what selecting it does, pass an explicit `aria-label`.
+
+### Color & Contrast
+
+* Each brand palette color is tuned to clear a 4.5:1 contrast ratio for white text in the selected state.
+* Never introduce a new `color` value outside the fixed palette without checking its contrast first.
+
+### Touch Targets
+
+* At 22px tall, a row of Chips is well under Button's recommended 44px touch target. Reserve Chip for secondary selection among several options, not a primary action someone must tap precisely on a small screen.
+
+### WCAG Compliance
+
+Chip is a `<button>` under the hood, so it inherits the same operability guarantees as any native button. It should meet:
+
+* **Keyboard Accessible**: Operable via Tab to focus, Enter or Space to activate.
+* **Focus Visible**: The shared `--ruk-color-focus-ring` ring on `:focus-visible`.
+* **Name, Role, Value**: `aria-pressed` reflects `selected`; pass an explicit `aria-label` if the visible label doesn't fully describe what selecting it does.
+* **Use of Color**: Selection is shown through a solid fill and white text, not color alone.
+* **Contrast (Minimum)**: Each palette color is tuned for a 4.5:1 ratio against white text in the selected state.
+* **Target Size (Minimum)**: At a fixed 22px tall, a single Chip does not clear the usual 24px minimum on its own. Rely on spacing between chips (don't pack them edge to edge) to keep adjacent targets distinguishable, rather than Chip's own size, and avoid using Chip for an action someone must be able to tap precisely.
+
+---
+
+## Anatomy
+
+A Chip consists of the following elements:
+
+1. Container (pill-shaped button)
+2. Label (`children`)
+
+---
+
+## Variants
+
+### Unselected
+
+The default, resting state is an outlined pill with no fill.
+
+---
+
+### Selected
+
+White text with a solid fill in `color` or the brand primary if no color is given.
+
+---
+
+### Disabled
+
+Same disabled treatment as Button. A disabled chip that's also selected keeps its color at reduced opacity rather than going flat gray, so it stays clear which option is locked in, not just that something is disabled.
+
+---
+
+<Stories />
+
+## States
+
+Chips should support the following interaction states:
+
+* Default (unselected)
+* Hover
+* Focus
+* Selected
+* Disabled
+* Disabled + selected
+
+---
+
+## Behavior
+
+### Interaction
+
+* Activating a Chip should toggle whatever "selected" means in the consumer's own flow. Chip itself holds no selection state, and doesn't enforce single-select vs. multi-select on its own.
+
+### Responsive Behavior
+
+Chips should:
+
+* Wrap onto multiple lines in a flex-wrap row rather than overflow or force horizontal scrolling.
+* Stay legible at their fixed 28px height regardless of viewport width. Chip doesn't resize itself responsively.
+
+---
+
+## Content Guidelines
+
+### Writing Guidelines
+
+* One or two words. A Chip is scanned as part of a set, not read as a sentence.
+* Name the option itself ("Urgent"), not an instruction ("Mark as urgent").
+
+---
+
+## Design Specifications
+
+TODO: Add Figma designs
+
+Document:
+
+* Shape
+** Pill, `--ruk-radius-pill` (999px)
+* Height
+** 22px
+* Padding
+** 0 9px
+* Typography
+** `--ruk-font-size-xs` (12px), weight 600
+* Colors
+** Fixed brand palette only (`emerald`, `violet`, `amber`, `cobalt`, `ruby`, `forest`, `wine`, `slate`)
+** Unselected: transparent background, `--ruk-color-border`
+** Selected: solid `color` (or `--ruk-color-primary`), `--ruk-color-on-primary` text
+
+---
+
+## Developer Notes
+
+### Implementation Guidelines
+
+* Chip is a plain `<button>`. All standard `ButtonHTMLAttributes` (`onClick`, `aria-*`, `disabled`, etc.) pass straight through.
+* `color` only accepts the same `ThemeColor` union `Tile` uses (from this package's shared `theme/colors` module). There is no escape hatch for arbitrary CSS colors, by design.
+* Selection state (`selected`) is fully controlled by the consumer; Chip has no internal selection logic of its own.
+
+---
+
+## Related Components
+
+* Button
+* Tile
+
+---
+
+## Design Checklist
+
+Before publishing a screen, verify that:
+
+* Chips represent a genuine set of comparable options, not a single standalone action.
+* Only palette `color` values are used Do not introduce off-brand colors via inline styles.
+* Selected state is visually unambiguous, including when also disabled.
+* A chip row wraps gracefully rather than overflowing at narrow widths.

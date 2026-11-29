@@ -1,22 +1,9 @@
 import { forwardRef } from 'react'
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from 'react'
 import { Icon } from '../Icon/Icon'
+import { THEME_COLOR_VAR } from '../../theme/colors'
+import type { ThemeColor } from '../../theme/colors'
 import styles from './Tile.module.css'
-
-/** A limited, brand-consistent palette. It is not an arbitrary CSS color. Tiles stay visually
- * consistent across apps instead of drifting off-brand one tile at a time. */
-export type TileColor = 'emerald' | 'violet' | 'amber' | 'cobalt' | 'ruby' | 'forest' | 'wine' | 'slate'
-
-const TILE_COLOR_VAR: Record<TileColor, string> = {
-  emerald: 'var(--ruk-color-tile-emerald)',
-  violet: 'var(--ruk-color-tile-violet)',
-  amber: 'var(--ruk-color-tile-amber)',
-  cobalt: 'var(--ruk-color-tile-cobalt)',
-  ruby: 'var(--ruk-color-tile-ruby)',
-  forest: 'var(--ruk-color-tile-forest)',
-  wine: 'var(--ruk-color-tile-wine)',
-  slate: 'var(--ruk-color-tile-slate)',
-}
 
 export interface TileProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   /** Shows a focus-ring-style selection outline, independent of actual keyboard focus. */
@@ -27,7 +14,7 @@ export interface TileProps extends ButtonHTMLAttributes<HTMLButtonElement> {
    * for an empty slot in a grid of tiles, before it has content. */
   empty?: boolean
   /** Tint the filled tile's background and text from the brand palette. Ignored while `empty`. */
-  color?: TileColor
+  color?: ThemeColor
   children?: ReactNode
 }
 
@@ -64,7 +51,7 @@ export const Tile = forwardRef<HTMLButtonElement, TileProps>(
       .filter(Boolean)
       .join(' ')
 
-    const tileStyle = color ? ({ ...style, '--tile-color': TILE_COLOR_VAR[color] } as CSSProperties) : style
+    const tileStyle = color ? ({ ...style, '--tile-color': THEME_COLOR_VAR[color] } as CSSProperties) : style
 
     return (
       <button

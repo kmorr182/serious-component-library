@@ -216,7 +216,7 @@ Document:
 ### Implementation Guidelines
 
 * Tile is a plain `<button>`. All standard `ButtonHTMLAttributes` (`onClick`, `aria-*`, `disabled`, etc.) pass straight through.
-* `color` only accepts the fixed `TileColor` union. There is no escape hatch for arbitrary CSS colors, by design, to keep tiles on-brand.
+* `color` only accepts the fixed `ThemeColor` union. There is no escape hatch for arbitrary CSS colors, by design, to keep tiles on-brand.
 * Selection state (`selected`) is fully controlled by the consumer; Tile has no internal selection logic of its own.
 * `completed`'s check badge uses the shared `Icon` component (`name="check"`), not a one-off SVG.
 
