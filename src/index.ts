@@ -9,7 +9,10 @@ export { Button } from './components/Button'
 export type { ButtonProps, ButtonVariant, ButtonSize } from './components/Button'
 
 export { Tile } from './components/Tile'
-export type { TileProps, TileColor } from './components/Tile'
+export type { TileProps } from './components/Tile'
+
+export { Chip } from './components/Chip'
+export type { ChipProps } from './components/Chip'
 
 export { Alert } from './components/Alert'
 export type { AlertProps, AlertVariant } from './components/Alert'
@@ -48,4 +51,4 @@ export { MapMarker } from './components/MapMarker'
 export type { MapMarkerProps } from './components/MapMarker'
 
 export { ThemeProvider, useTheme } from './theme'
-export type { Theme, ThemeName, ThemeProviderProps } from './theme'
+export type { Theme, ThemeName, ThemeProviderProps, ThemeColor } from './theme'
