@@ -48,7 +48,7 @@
 .selected {
   background: var(--chip-color, var(--ruk-color-primary));
   border-color: var(--chip-color, var(--ruk-color-primary));
-  color: var(--ruk-color-on-primary);
+  color: var(--chip-on-color, var(--ruk-color-on-primary));
 }
 
 .chip:disabled {
@@ -66,5 +66,5 @@
   opacity: 0.6;
   background: var(--chip-color, var(--ruk-color-primary));
   border-color: var(--chip-color, var(--ruk-color-primary));
-  color: var(--ruk-color-on-primary);
+  color: var(--chip-on-color, var(--ruk-color-on-primary));
 }

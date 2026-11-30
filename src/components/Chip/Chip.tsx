@@ -23,7 +23,13 @@ export const Chip = forwardRef<HTMLButtonElement, ChipProps>(
   ({ selected = false, color, className, type = 'button', style, children, ...rest }, ref) => {
     const classNames = [styles.chip, selected ? styles.selected : '', className].filter(Boolean).join(' ')
 
-    const chipStyle = selected && color ? ({ ...style, '--chip-color': THEME_COLOR_VAR[color] } as CSSProperties) : style
+    // The tile palette (--chip-color) is deliberately the same dark/saturated value in every
+    // theme, unlike --ruk-color-primary. --ruk-color-on-primary is paired specifically with
+    // --ruk-color-primary and flips to near-black in dark mode, so it can't also be the text
+    // color here — pairing it with a still-dark tile color would be unreadable. Pin a fixed
+    // light text color alongside --chip-color instead.
+    const chipStyle =
+      selected && color ? ({ ...style, '--chip-color': THEME_COLOR_VAR[color], '--chip-on-color': '#ffffff' } as CSSProperties) : style
 
     return (
       <button ref={ref} type={type} className={classNames} style={chipStyle} aria-pressed={selected} {...rest}>
