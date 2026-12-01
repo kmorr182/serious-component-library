@@ -91,12 +91,42 @@
   color: var(--tile-color, var(--ruk-color-primary));
 }
 
+/* Dark mode: the pale-wash-plus-dark-text treatment above assumes a white page (it mixes
+   toward literal white), so reusing it verbatim on a dark page would mean a near-white tile
+   sitting in dark surroundings. Instead of hand-picking 8 new hex values, this mixes the same
+   brand hue into the theme's own dark background, a muted, same-hue card instead of a wash,
+   using var(--ruk-color-bg) rather than any one consuming app's literal background color, so
+   it stays correct for whatever dark surface it actually sits on.
+   Completed tiles stay visually distinct: their fill mixes this same hue further toward black,
+   so the not-done/done relationship still holds, just inverted in intensity from light mode's
+   pale/dark split, which fits a dark surface better. */
+@media (prefers-color-scheme: dark) {
+  .filled:not(.completed) {
+    background: color-mix(in srgb, var(--tile-color, var(--ruk-color-primary)) 40%, var(--ruk-color-bg));
+  }
+  .filled:not(.completed) .content {
+    color: #ffffff;
+  }
+}
+
+[data-ruk-theme='dark'] .filled:not(.completed) {
+  background: color-mix(in srgb, var(--tile-color, var(--ruk-color-primary)) 40%, var(--ruk-color-bg));
+}
+
+[data-ruk-theme='dark'] .filled:not(.completed) .content {
+  color: #ffffff;
+}
+
 .filled.completed {
   background: color-mix(in srgb, var(--tile-color, var(--ruk-color-primary)) 75%, black);
 }
 
 .filled.completed .content {
-  color: var(--ruk-color-on-primary);
+  /* Not --ruk-color-on-primary: that token is paired with --ruk-color-primary, which flips
+     light/dark by theme. This background is always dark (color-mix toward black, above),
+     regardless of theme or tile color, so the text needs a fixed light color, not one that
+     flips to near-black in dark mode. */
+  color: #ffffff;
 }
 
 .check {
@@ -107,7 +137,10 @@
   height: 18px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.9);
-  color: var(--ruk-color-text);
+  /* Not --ruk-color-text: that token flips to a near-white value in dark mode, which is
+     nearly invisible against this badge's always-near-white background. The badge is
+     deliberately theme-invariant, so the icon needs a fixed dark color to match. */
+  color: #0f172a;
   display: flex;
   align-items: center;
   justify-content: center;
