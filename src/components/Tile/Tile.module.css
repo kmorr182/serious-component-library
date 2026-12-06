@@ -62,6 +62,20 @@
   .content {
     font-size: 10px;
   }
+
+  /* On a small tile (a dense mobile grid), the checkmark badge otherwise eats a
+     disproportionate share of the square — shrink it so more room goes to the label. */
+  .check {
+    width: 14px;
+    height: 14px;
+    top: 4px;
+    right: 4px;
+  }
+
+  .check svg {
+    width: 9px;
+    height: 9px;
+  }
 }
 
 .empty {

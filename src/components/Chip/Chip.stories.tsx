@@ -12,7 +12,7 @@ const meta = {
   argTypes: {
     color: {
       control: 'select',
-      options: ['emerald', 'violet', 'amber', 'cobalt', 'ruby', 'forest', 'wine', 'slate'],
+      options: ['emerald', 'violet', 'amber', 'cobalt', 'ruby', 'forest', 'wine', 'slate', 'magenta'],
     },
   },
 } satisfies Meta<typeof Chip>
@@ -55,6 +55,9 @@ export const Group: Story = {
       </Chip>
       <Chip {...args} color="forest">
         Done
+      </Chip>
+      <Chip {...args} color="magenta">
+        Fun
       </Chip>
     </div>
   ),

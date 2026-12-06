@@ -21,7 +21,7 @@ const meta = {
   argTypes: {
     color: {
       control: 'select',
-      options: ['emerald', 'violet', 'amber', 'cobalt', 'ruby', 'forest', 'wine', 'slate'],
+      options: ['emerald', 'violet', 'amber', 'cobalt', 'ruby', 'forest', 'wine', 'slate', 'magenta'],
     },
   },
   render: singleTileRender,
@@ -57,6 +57,7 @@ export const Colors: Story = {
       <Tile {...args} color="forest" />
       <Tile {...args} color="wine" />
       <Tile {...args} color="slate" />
+      <Tile {...args} color="magenta" />
     </div>
   ),
 }
