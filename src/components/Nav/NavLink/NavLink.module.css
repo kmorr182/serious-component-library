@@ -24,11 +24,8 @@
   background-color: color-mix(in srgb, var(--ruk-color-primary) 10%, transparent);
 }
 
-/* An outline in the primary color, not the shared --ruk-color-focus-ring, which is under the 3:1
-   contrast a focus indicator needs on light backgrounds. */
 .link:focus-visible {
-  outline: 2px solid var(--ruk-color-primary);
-  outline-offset: 2px;
+  outline: var(--ruk-focus-ring-width, 3px) solid var(--ruk-color-focus-ring);
 }
 
 /* An underline rather than a different color, so the current page isn't shown by color alone. */

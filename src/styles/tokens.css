@@ -27,7 +27,8 @@
   --ruk-color-disabled-text: #879dc5;
   --ruk-color-star: #cbd5e1;
   --ruk-color-star-active: #8c6a53;
-  --ruk-color-focus-ring: #71c9be;
+  /* Not the brand teal, which is too faint on light backgrounds for a focus ring (3:1 minimum). */
+  --ruk-color-focus-ring: var(--ruk-color-tile-emerald);
 
   /* A limited, brand-consistent palette for decorative/categorical use (e.g. Tile's `color`
      prop) — deliberately not an open set of arbitrary colors, so consuming apps can't drift
@@ -175,7 +176,7 @@
   --ruk-color-disabled-text: #879dc5;
   --ruk-color-star: #cbd5e1;
   --ruk-color-star-active: #8c6a53;
-  --ruk-color-focus-ring: #71c9be;
+  --ruk-color-focus-ring: var(--ruk-color-tile-emerald);
   --ruk-focus-ring-width: 3px;
 }
 

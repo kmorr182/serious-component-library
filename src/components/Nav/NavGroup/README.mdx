@@ -68,8 +68,9 @@ NavGroups must be fully operable by all users, regardless of input method or ass
 ### Keyboard
 
 * The button receives keyboard focus using the Tab key.
-* Pressing **Enter** or **Space** opens or closes the list. Focus stays on the button.
-* When the list is open, the next **Tab** moves to its first link.
+* Pressing **Enter** or **Space** on the button opens the list and moves focus to its first link.
+* **Tab** and **Shift + Tab** move between the links. **Shift + Tab** on the first link returns to the button, where **Enter** or **Space** closes the list.
+* Opening the list with a mouse or by touch does not move focus.
 * Pressing **Escape** closes the list and returns focus to the button.
 * Choosing a link closes the list and returns focus to the button.
 * Tabbing past the last link closes the list and moves on to the next item on the page.
@@ -84,7 +85,7 @@ NavGroups must be fully operable by all users, regardless of input method or ass
 ### Color & Contrast
 
 * Text must maintain a minimum contrast ratio of **4.5:1** against its background.
-* The focus outline must maintain a minimum contrast ratio of **3:1**. It uses the primary color.
+* The focus outline must maintain a minimum contrast ratio of **3:1**. It uses the shared `--ruk-color-focus-ring`.
 * When the current page is in the list, the button is underlined, so this is never shown by color alone.
 
 ### Touch Targets
