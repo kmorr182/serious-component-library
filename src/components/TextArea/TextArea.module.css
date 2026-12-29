@@ -74,7 +74,7 @@
 
 .error:focus-visible {
   border-color: var(--ruk-color-danger);
-  box-shadow: 0 0 0 var(--ruk-focus-ring-width, 3px) color-mix(in srgb, var(--ruk-color-danger) 35%, transparent);
+  box-shadow: 0 0 0 var(--ruk-focus-ring-width, 3px) var(--ruk-color-danger);
 }
 
 .helperText {

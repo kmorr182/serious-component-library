@@ -11,21 +11,21 @@
   --ruk-color-primary-active: #132544;
   --ruk-color-on-primary: #ffffff;
 
-  --ruk-color-danger: #dc2626;
-  --ruk-color-danger-hover: #b91c1c;
+  --ruk-color-danger: #b91c1c;
+  --ruk-color-danger-hover: color-mix(in srgb, var(--ruk-color-danger) 80%, black);
 
-  --ruk-color-success: #15803d;
-  --ruk-color-success-hover: #166534;
+  --ruk-color-success: #166534;
+  --ruk-color-success-hover: color-mix(in srgb, var(--ruk-color-success) 80%, black);
 
   --ruk-color-bg: #ffffff;
   --ruk-color-surface: #f3f6fc;
   --ruk-color-border: #7c8db3;
   --ruk-color-border-hover: #5d6f96;
   --ruk-color-text: #0f172a;
-  --ruk-color-text-muted: #64748b;
+  --ruk-color-text-muted: var(--ruk-color-tile-slate);
   --ruk-color-disabled-bg: #dee5f2;
   --ruk-color-disabled-text: #879dc5;
-  --ruk-color-star: #cbd5e1;
+  --ruk-color-star: var(--ruk-color-border-hover);
   --ruk-color-star-active: #8c6a53;
   /* Not the brand teal, which is too faint on light backgrounds for a focus ring (3:1 minimum). */
   --ruk-color-focus-ring: var(--ruk-color-tile-emerald);
@@ -101,8 +101,8 @@
     --ruk-color-danger: #f87171;
     --ruk-color-danger-hover: #fca5a5;
 
-    --ruk-color-success: #1a9e4a;
-    --ruk-color-success-hover: #4ade80;
+    --ruk-color-success: #4ade80;
+    --ruk-color-success-hover: color-mix(in srgb, var(--ruk-color-success) 80%, white);
 
     --ruk-color-bg: #0f172a;
     --ruk-color-surface: #1e293b;
@@ -112,7 +112,7 @@
     --ruk-color-text-muted: #94a3b8;
     --ruk-color-disabled-bg: #1e293b;
     --ruk-color-disabled-text: #3e5172;
-    --ruk-color-star: #334155;
+    --ruk-color-star: var(--ruk-color-border-hover);
     --ruk-color-star-active: #eced8f;
     --ruk-color-focus-ring: #98d8d0;
   }
@@ -160,21 +160,21 @@
   --ruk-color-primary-active: #132544;
   --ruk-color-on-primary: #ffffff;
 
-  --ruk-color-danger: #dc2626;
-  --ruk-color-danger-hover: #b91c1c;
+  --ruk-color-danger: #b91c1c;
+  --ruk-color-danger-hover: color-mix(in srgb, var(--ruk-color-danger) 80%, black);
 
-  --ruk-color-success: #15803d;
-  --ruk-color-success-hover: #166534;
+  --ruk-color-success: #166534;
+  --ruk-color-success-hover: color-mix(in srgb, var(--ruk-color-success) 80%, black);
 
   --ruk-color-bg: #ffffff;
   --ruk-color-surface: #f3f6fc;
   --ruk-color-border: #7c8db3;
   --ruk-color-border-hover: #5d6f96;
   --ruk-color-text: #0f172a;
-  --ruk-color-text-muted: #64748b;
+  --ruk-color-text-muted: var(--ruk-color-tile-slate);
   --ruk-color-disabled-bg: #dee5f2;
   --ruk-color-disabled-text: #879dc5;
-  --ruk-color-star: #cbd5e1;
+  --ruk-color-star: var(--ruk-color-border-hover);
   --ruk-color-star-active: #8c6a53;
   --ruk-color-focus-ring: var(--ruk-color-tile-emerald);
   --ruk-focus-ring-width: 3px;
@@ -191,8 +191,8 @@
   --ruk-color-danger: #f87171;
   --ruk-color-danger-hover: #fca5a5;
 
-  --ruk-color-success: #1a9e4a;
-  --ruk-color-success-hover: #4ade80;
+  --ruk-color-success: #4ade80;
+  --ruk-color-success-hover: color-mix(in srgb, var(--ruk-color-success) 80%, white);
 
   --ruk-color-bg: #0f172a;
   --ruk-color-surface: #1e293b;
@@ -202,7 +202,7 @@
   --ruk-color-text-muted: #94a3b8;
   --ruk-color-disabled-bg: #1e293b;
   --ruk-color-disabled-text: #3e5172;
-  --ruk-color-star: #334155;
+  --ruk-color-star: var(--ruk-color-border-hover);
   --ruk-color-star-active: #eced8f;
   --ruk-color-focus-ring: #98d8d0;
   --ruk-focus-ring-width: 3px;
