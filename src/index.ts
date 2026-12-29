@@ -47,6 +47,9 @@ export type { SkeletonProps, SkeletonVariant } from './components/Skeleton'
 export { Popover } from './components/Popover'
 export type { PopoverProps } from './components/Popover'
 
+export { NavBar, NavGroup, NavLink } from './components/Nav'
+export type { NavBarProps, NavGroupProps, NavLinkProps } from './components/Nav'
+
 export { MapMarker } from './components/MapMarker'
 export type { MapMarkerProps } from './components/MapMarker'
 

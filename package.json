@@ -1,8 +1,8 @@
 {
   "name": "serious-component-library",
-  "description": "A small React component library: Button, Input, TextArea, Select, Slider, Alert, Icon, ToggleSwitch, Rating, Spinner, Skeleton, Popover, and MapMarker.",
+  "description": "A small React component library: Button, Input, TextArea, Select, Slider, Alert, Icon, ToggleSwitch, Rating, Spinner, Skeleton, Popover, NavBar, NavLink, NavGroup, and MapMarker.",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "UNLICENSED",
   "repository": {
     "type": "git",

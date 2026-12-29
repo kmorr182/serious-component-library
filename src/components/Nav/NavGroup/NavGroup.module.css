@@ -1,0 +1,63 @@
+.root {
+  position: relative;
+}
+
+.chevron {
+  flex-shrink: 0;
+  transition: transform var(--ruk-transition-fast);
+}
+
+.trigger[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+/* Shows that the current page is inside this group while it's closed. */
+.root:has([aria-current='page']) > .trigger {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* The --ruk-nav-group-* hooks let NavBar's small-screen menu show this list in place, indented
+   under its button, instead of floating over the menu it's in. */
+.list {
+  position: var(--ruk-nav-group-position, absolute);
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-sizing: border-box;
+  min-width: 160px;
+  margin: 0;
+  padding: var(--ruk-nav-group-padding, 6px);
+  list-style: none;
+  background-color: var(--ruk-color-bg);
+  border: var(--ruk-nav-group-border, 1px solid var(--ruk-color-border));
+  border-radius: var(--ruk-radius-sm);
+  box-shadow: var(--ruk-nav-group-shadow, 0 8px 24px rgb(0 0 0 / 0.16));
+}
+
+.alignEnd {
+  right: 0;
+  left: auto;
+}
+
+.list[hidden] {
+  display: none;
+}
+
+.list > li > * {
+  width: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chevron {
+    transition: none;
+  }
+}
+
+[data-ruk-motion='reduce'] .chevron {
+  transition: none;
+}

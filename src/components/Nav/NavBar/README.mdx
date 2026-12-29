@@ -1,0 +1,157 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as NavBarStories from './NavBar.stories';
+
+<Meta of={NavBarStories} />
+
+# NavBar
+
+<Primary />
+
+<Controls />
+
+## Overview
+
+The NavBar is the header of a site. It holds the site's name or logo, its main links, and any controls that should be available on every page.
+
+On screens 640px and narrower, the main links move behind a menu button. The brand and actions stay visible at every size.
+
+---
+
+## When to Use
+
+Use a NavBar when users need to reach the main pages of a site from anywhere in it.
+
+Common use cases include:
+
+* The header of a website or web app
+* Showing users which page they are on
+* Keeping account controls, such as Sign in or Settings, in one predictable place
+
+---
+
+## When Not to Use
+
+Do not use a NavBar when another pattern better fits the content.
+
+Avoid NavBars for:
+
+* Links to sections within one page
+* Switching between views of the same content
+* A site with only one page
+* A second row of navigation under an existing NavBar
+
+---
+
+## Best Practices
+
+### Do
+
+* Use one NavBar per page, in the same place on every page.
+* Link the brand to the home page.
+* Limit the main links to about five, and group related ones in a **NavGroup**.
+* Mark the current page. See **NavLink**.
+* Pass each link as a direct child, so each becomes its own list item.
+* Use `align="end"` on a NavGroup that comes last in the bar.
+
+### Don't
+
+* Put headings, search results, or other page content in the NavBar.
+* Wrap the links in a fragment. They would be announced as one list item.
+* Fill `actions` with several buttons. They stay visible on small screens, where space is limited.
+* Change the order of the links from page to page.
+
+---
+
+## Accessibility Standards
+
+NavBars must be fully operable by all users, regardless of input method or assistive technology.
+
+### Keyboard
+
+* Tab moves through the brand, the links, and then the actions, matching the visual order.
+* On small screens, the links are skipped until the menu is open.
+* Pressing **Enter** or **Space** on the menu button opens or closes the menu. The next **Tab** moves to the first link.
+* Pressing **Escape** closes the menu and returns focus to the menu button. If focus is in an open NavGroup inside the menu, the first **Escape** closes only the NavGroup.
+* Choosing a link closes the menu and returns focus to the menu button.
+* Tabbing past the last link closes the menu.
+
+### Screen Readers
+
+* The bar is a `<header>` and the links are in a `<nav>`, so users can jump straight to them.
+* The navigation is named "Primary" by default. If a page has more than one navigation area, use `label` to give each a different name.
+* The menu button is labeled "Menu" and announces whether the links are shown or hidden (`aria-expanded`). "Menu" is only its label: the links are a regular list and do not use `role="menu"`. See **NavGroup** for why.
+* The links are announced as a list, including how many there are.
+* Icon-only controls passed as `actions` require an accessible label.
+
+### Color & Contrast
+
+* Text must maintain a minimum contrast ratio of **4.5:1** against the bar. Check this again if an app changes the bar's background.
+* The menu icon and focus outline must maintain a minimum contrast ratio of **3:1**.
+* The current page is shown with an underline, never by color alone.
+
+### Touch Targets
+
+* The menu button is **44 × 44 px**.
+* Links in the small-screen menu are at least **44px** tall and fill the full width.
+* Links in the bar on larger screens are at least **32px** tall.
+
+### Sticky Headers
+
+* A sticky NavBar can cover an item that receives keyboard focus as the page scrolls. Set `scroll-padding-top` on the page to at least the height of the bar.
+
+### WCAG Compliance
+
+NavBars should meet the requirements of **WCAG 2.2 Level AA**, including:
+
+* Keyboard Accessible
+* Focus Order
+* Focus Visible
+* Focus Not Obscured (Minimum)
+* Consistent Navigation
+* Target Size (Minimum)
+* Name, Role, Value
+* Use of Color
+* Contrast (Minimum)
+
+---
+
+## Anatomy
+
+A NavBar consists of the following elements:
+
+1. Container
+2. Brand
+3. Main Links (**NavLink** and **NavGroup**)
+4. Actions (optional)
+5. Menu Button (small screens only)
+6. Focus Indicator
+
+---
+
+## Variants
+
+### Default
+
+Brand on the left, with main links and actions on the right.
+
+---
+
+### Without Actions
+
+Used when the site has no controls that belong on every page. Leave out `actions`.
+
+---
+
+### Sticky
+
+Stays at the top of the screen while the page scrolls. Used on long pages, where scrolling back up to reach the links would be tedious. Set it with `sticky`.
+
+---
+
+### Small Screens
+
+At 640px and narrower, the main links move behind the menu button, and a NavGroup opens in place inside the menu. This happens automatically. To preview it, open a story on its own and choose a mobile size from the viewport toolbar.
+
+---
+
+<Stories />

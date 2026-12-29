@@ -1,0 +1,39 @@
+/* Also used by NavGroup's button, so links and groups in the same nav always match. */
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: var(--ruk-radius-sm);
+  background: transparent;
+  color: var(--ruk-color-primary);
+  font-family: var(--ruk-font-family);
+  font-size: var(--ruk-font-size-sm);
+  font-weight: 600;
+  line-height: var(--ruk-line-height-snug);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--ruk-transition-fast);
+}
+
+.link:hover {
+  background-color: color-mix(in srgb, var(--ruk-color-primary) 10%, transparent);
+}
+
+/* An outline in the primary color, not the shared --ruk-color-focus-ring, which is under the 3:1
+   contrast a focus indicator needs on light backgrounds. */
+.link:focus-visible {
+  outline: 2px solid var(--ruk-color-primary);
+  outline-offset: 2px;
+}
+
+/* An underline rather than a different color, so the current page isn't shown by color alone. */
+.link[aria-current='page'] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}

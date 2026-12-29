@@ -1,0 +1,146 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as NavGroupStories from './NavGroup.stories';
+
+<Meta of={NavGroupStories} />
+
+# NavGroup
+
+<Primary />
+
+<Controls />
+
+## Overview
+
+A NavGroup is a button that shows and hides a list of links. It groups related pages under one label, which keeps a navigation bar short without hiding where the links went.
+
+Use it inside a NavBar or on its own. In a NavBar's small-screen menu, the list opens in place under its button instead of floating over the page.
+
+---
+
+## When to Use
+
+Use a NavGroup when several related links belong together under one label.
+
+Common use cases include:
+
+* Grouping secondary pages in a NavBar, such as an "Options" group with links to Profile, Notifications, and Billing
+* Keeping a NavBar short when there isn't room for every link
+* Offering a small set of related links elsewhere on a page
+
+---
+
+## When Not to Use
+
+Do not use a NavGroup when another component better fits the interaction.
+
+Avoid NavGroups for:
+
+* Choosing a value in a form (use **Select** instead)
+* A panel of mixed content, such as headings, text, and buttons (use **Popover** instead)
+* A single link (use **NavLink** instead)
+* A list of actions, such as Edit or Delete. A NavGroup only closes itself when a link is chosen.
+* The most important pages on a site, which should always be visible
+
+---
+
+## Best Practices
+
+### Do
+
+* Use a short label that describes the whole group.
+* Put the most-used links first.
+* Pass each link as a direct child, so each becomes its own list item.
+* Use `align="end"` near the right side of the page, so the list doesn't run off it.
+
+### Don't
+
+* Use vague labels such as "More" when a specific one is possible.
+* Place a NavGroup inside another NavGroup.
+* Wrap the links in a fragment. They would be announced as one list item.
+* Expect the label itself to open a page. It only shows and hides the list.
+
+---
+
+## Accessibility Standards
+
+NavGroups must be fully operable by all users, regardless of input method or assistive technology.
+
+### Keyboard
+
+* The button receives keyboard focus using the Tab key.
+* Pressing **Enter** or **Space** opens or closes the list. Focus stays on the button.
+* When the list is open, the next **Tab** moves to its first link.
+* Pressing **Escape** closes the list and returns focus to the button.
+* Choosing a link closes the list and returns focus to the button.
+* Tabbing past the last link closes the list and moves on to the next item on the page.
+
+### Screen Readers
+
+* The button announces whether the list is open or closed (`aria-expanded`).
+* The links are announced as a list, including how many there are.
+* The arrow icon is decorative and hidden from assistive technology.
+* The list does not use `role="menu"`. That role is for lists of actions, and it would stop screen readers from treating these as links.
+
+### Color & Contrast
+
+* Text must maintain a minimum contrast ratio of **4.5:1** against its background.
+* The focus outline must maintain a minimum contrast ratio of **3:1**. It uses the primary color.
+* When the current page is in the list, the button is underlined, so this is never shown by color alone.
+
+### Touch Targets
+
+* The button and links are at least **32px** tall.
+* In a NavBar's small-screen menu, they are at least **44px** tall and fill the full width.
+
+### Motion
+
+* The arrow turns over when the list opens. The turn is instant when the user prefers reduced motion.
+
+### WCAG Compliance
+
+NavGroups should meet the requirements of **WCAG 2.2 Level AA**, including:
+
+* Keyboard Accessible
+* Focus Order
+* Focus Visible
+* Target Size (Minimum)
+* Name, Role, Value
+* Use of Color
+* Contrast (Minimum)
+
+---
+
+## Anatomy
+
+A NavGroup consists of the following elements:
+
+1. Button
+2. Label
+3. Arrow Icon
+4. List Container
+5. Links
+6. Focus Indicator
+
+---
+
+## Variants
+
+### Default
+
+The list lines up with the button's left edge. Used when there is room to the right of the button.
+
+---
+
+### Contains Current Page
+
+The button is underlined when the user is on one of the pages in its list, so they can tell where they are while the list is closed. This happens automatically when a link in the list has `aria-current="page"`.
+
+---
+
+### Align End
+
+The list lines up with the button's right edge. Used when the button is near the right side of the page, such as the last item in a NavBar. Set it with `align="end"`.
+
+---
+
+<Stories />
