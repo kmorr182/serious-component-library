@@ -41,6 +41,21 @@
   flex-shrink: 0;
 }
 
+/* Every star has the same outline, and only filled ones are solid, so the two differ by shape
+   and not just color. The outline on filled stars also covers the empty star underneath. */
+.row path,
+.fill path,
+.readOnlyRow path,
+.readOnlyFill path {
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.row path,
+.readOnlyRow path {
+  fill: none;
+}
+
 /* Read-only display: two stacked rows of stars, the top one clipped to the rating percentage. */
 .readOnlyGroup {
   position: relative;
