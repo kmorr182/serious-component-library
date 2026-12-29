@@ -1,6 +1,6 @@
 # serious-component-library
 
-A small React component library: **Button**, **Input**, **TextArea**, **Select**, **Slider**, **Alert**, **Icon**, **ToggleSwitch**, **Rating**, **Spinner**, **Skeleton**, **Popover**, and **MapMarker**.
+A small React component library: **Button**, **Input**, **TextArea**, **Select**, **Slider**, **Alert**, **Icon**, **ToggleSwitch**, **Rating**, **Spinner**, **Skeleton**, **Popover**, **NavBar**, **NavLink**, **NavGroup**, and **MapMarker**.
 
 - TypeScript, with generated `.d.ts` types
 - Styled with CSS Modules, themeable via CSS custom properties
@@ -27,7 +27,7 @@ npm install serious-component-library
 ```
 
 ```tsx
-import { Button, Input, TextArea, Select, Slider, Alert, Icon, ToggleSwitch, Rating, Spinner, Skeleton, Popover, MapMarker } from 'serious-component-library'
+import { Button, Input, TextArea, Select, Slider, Alert, Icon, ToggleSwitch, Rating, Spinner, Skeleton, Popover, NavBar, NavLink, NavGroup, MapMarker } from 'serious-component-library'
 import 'serious-component-library/styles.css'
 ```
 
@@ -137,6 +137,9 @@ just these three). See the `Foundations/Typography` page in Storybook for a live
 - **Spinner** — a rotating hourglass (`size`, `label` for the screen-reader-only status text). `variant="plain"` (default) spins continuously; `variant="sand"` flips, pauses, and drains sand from the top bulb to the bottom in sync. Colored via `currentColor`/`--ruk-color-primary` (sand stays its own brown/white regardless). Respects `prefers-reduced-motion` by slowing rather than removing the animation.
 - **Skeleton** — a shimmering placeholder block. `variant` (`text` | `circular` | `rectangular`), `width`/`height`. Compose several to build loading states for cards, lists, avatars, etc. — see the `CardPlaceholder` story.
 - **Popover** — a generic trigger + floating content primitive. `trigger` (a single ref-forwarding element, e.g. `<MapMarker />` or `<Button />`), controlled (`open`/`onOpenChange`) or uncontrolled (`defaultOpen`). No `placement` prop to set — it measures the space around the trigger against the viewport and opens toward whichever side (top/bottom/left/right) has the most room, clamped so it always stays fully on-screen. Renders into a `document.body` portal. Closes on outside click or Escape (returning focus to the trigger).
+- **NavBar** — the site header: `brand`, main links as children, and optional `actions` at the far right. At 640px and narrower the links move behind a menu button. `sticky` keeps it at the top while scrolling, `label` names the navigation landmark, and its ref points at the `<header>`.
+- **NavLink** — a navigation link. `as` renders your router's own link, so the library needs no router: `<NavLink as={RouterNavLink} to="/about">`. Underlines the current page, from `aria-current="page"` (set by React Router's `NavLink`, or by `current` here).
+- **NavGroup** — a button (`label`) that shows and hides a list of links, on its own or inside `NavBar`. `align` (`start` | `end`) picks which edge lines up with the button. Closes on Escape, choosing a link, or clicking or tabbing outside. For a panel of mixed content, use `Popover`; to choose a value in a form, use `Select`.
 - **MapMarker** — a clickable pin-shaped marker (`label` for its accessible name, `size`). Renders as a `<button>` with a forwarded ref, so it works directly as a `Popover` `trigger`: `<Popover trigger={<MapMarker label="..." />}>...</Popover>`.
 
-See each component's Storybook stories (`src/components/*/*.stories.tsx`) for live, interactive examples.
+See each component's Storybook stories (`src/components/**/*.stories.tsx`) for live, interactive examples.

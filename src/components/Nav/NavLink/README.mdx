@@ -1,0 +1,149 @@
+import { Meta, Primary, Controls, Stories } from '@storybook/addon-docs/blocks';
+import * as NavLinkStories from './NavLink.stories';
+
+<Meta of={NavLinkStories} />
+
+# NavLink
+
+<Primary />
+
+<Controls />
+
+## Overview
+
+NavLinks take users from one page of a site to another. They are the links inside a NavBar or NavGroup, and they show users which page they are on.
+
+NavLink does not depend on a router. It renders a plain `<a>` by default, and the `as` prop lets each app supply its own router's link instead.
+
+---
+
+## When to Use
+
+Use a NavLink when the user needs to move between the main pages of a site.
+
+Common use cases include:
+
+* Main links in a NavBar
+* Links in a NavGroup
+* The site name or logo in a NavBar, linking to the home page
+
+---
+
+## When Not to Use
+
+Do not use a NavLink when another element better communicates the intended interaction.
+
+Avoid NavLinks for:
+
+* Actions such as saving, deleting, or opening a dialog (use **Button** instead)
+* Links within a sentence or paragraph (use a standard text link instead)
+* Opening a list of links (use **NavGroup** instead)
+
+---
+
+## Best Practices
+
+### Do
+
+* Keep labels to one to three words.
+* Match the label to the title of the page it opens.
+* Mark the current page, either with `current` or with a router link that sets `aria-current="page"` itself.
+* Pass your router's link through `as`, so changing pages doesn't reload the whole app.
+
+### Don't
+
+* Use vague labels such as "Click Here" or "More".
+* Mark more than one link as the current page.
+* Use a NavLink with an `onClick` in place of a Button.
+* Remove the underline from the current page. Without it, nothing visible sets that link apart.
+
+---
+
+## Accessibility Standards
+
+NavLinks must be fully operable by all users, regardless of input method or assistive technology.
+
+### Keyboard
+
+* NavLinks receive keyboard focus using the Tab key.
+* Pressing **Enter** follows the link.
+* Keyboard focus must remain visible at all times.
+
+### Screen Readers
+
+* Every NavLink must have an accessible name, usually its text.
+* A NavLink that contains only a logo or icon requires an accessible label (`aria-label` or image alt text).
+* The current page is announced through `aria-current="page"`. The underline is styled from the same attribute, so what users see and hear always matches.
+
+### Color & Contrast
+
+* Link text must maintain a minimum contrast ratio of **4.5:1** against its background.
+* The focus outline must maintain a minimum contrast ratio of **3:1**. It uses the primary color.
+* The current page is shown with an underline, never by color alone.
+
+### Touch Targets
+
+* NavLinks are at least **32px** tall.
+* In a NavBar's small-screen menu, they are at least **44px** tall and fill the full width.
+
+### WCAG Compliance
+
+NavLinks should meet the requirements of **WCAG 2.2 Level AA**, including:
+
+* Keyboard Accessible
+* Focus Visible
+* Link Purpose (In Context)
+* Target Size (Minimum)
+* Name, Role, Value
+* Use of Color
+* Contrast (Minimum)
+
+---
+
+## Anatomy
+
+A NavLink consists of the following elements:
+
+1. Container
+2. Label
+3. Current Page Underline (current page only)
+4. Focus Indicator
+
+---
+
+## Variants
+
+### Default
+
+Used for every link to a page the user is not on.
+
+Examples:
+
+* Products
+* Orders
+* Billing
+
+---
+
+### Current
+
+Used for the page the user is on. Set `current` when using a plain `<a>`.
+
+---
+
+### With a Router
+
+Used in apps with client-side navigation. Pass the router's link through `as`, along with any props it needs. React Router's `NavLink` marks the current page itself, so `current` isn't needed.
+
+```tsx
+import { NavLink as RouterNavLink } from 'react-router-dom'
+import { NavLink } from 'serious-component-library'
+
+<NavLink as={RouterNavLink} to="/products">
+  Products
+</NavLink>
+```
+
+---
+
+<Stories />

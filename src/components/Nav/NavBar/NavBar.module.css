@@ -1,0 +1,111 @@
+.bar {
+  /* Containing block for the small-screen menu, which spans the full width of the bar. */
+  position: relative;
+  z-index: 20;
+  background-color: var(--ruk-color-surface);
+  border-bottom: 1px solid var(--ruk-color-border);
+  color: var(--ruk-color-text);
+  font-family: var(--ruk-font-family);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-sizing: border-box;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 10px 24px;
+}
+
+/* Takes the spare room, which pushes the links and actions to the right. */
+.brand {
+  flex: 1;
+  min-width: 0;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.menuButton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--ruk-radius-sm);
+  background: transparent;
+  color: var(--ruk-color-primary);
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  background-color: color-mix(in srgb, var(--ruk-color-primary) 10%, transparent);
+}
+
+.menuButton:focus-visible {
+  outline: 2px solid var(--ruk-color-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .inner {
+    padding: 4px 16px;
+  }
+
+  .menuButton {
+    display: inline-flex;
+  }
+
+  .links {
+    /* Any NavGroup inside opens in place here. See NavGroup.module.css. */
+    --ruk-nav-group-position: static;
+    --ruk-nav-group-border: none;
+    --ruk-nav-group-shadow: none;
+    --ruk-nav-group-padding: 2px 0 2px 16px;
+
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    flex-direction: column;
+    align-items: stretch;
+    max-height: calc(100vh - 100%);
+    padding: 8px 16px;
+    overflow-y: auto;
+    background-color: var(--ruk-color-bg);
+    border-bottom: 1px solid var(--ruk-color-border);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+  }
+
+  .linksOpen {
+    display: flex;
+  }
+
+  /* Full-width rows, tall enough to tap comfortably. */
+  .links a,
+  .links button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
